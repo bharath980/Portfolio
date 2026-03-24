@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bharath Kumar Reddy G | Full Stack Java Lead Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2234;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --tag-bg: rgba(0,212,255,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRID NOISE BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* ─── GLOW BLOBS ─── */
+  .blob {
+    position: fixed; border-radius: 50%; filter: blur(100px);
+    pointer-events: none; z-index: 0; opacity: 0.12;
+  }
+  .blob-1 { width:600px;height:600px;background:var(--accent2);top:-200px;left:-150px; }
+  .blob-2 { width:500px;height:500px;background:var(--accent);bottom:-100px;right:-100px; }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  nav .inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px; color: var(--accent); letter-spacing: 0.1em;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.05em; transition: color 0.2s;
+    font-family: 'Space Mono', monospace;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding-top: 80px;
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--tag-bg); border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 100px; padding: 5px 14px;
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--accent); letter-spacing: 0.1em; margin-bottom: 20px;
+  }
+  .hero-tag::before { content:''; width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+  h1 {
+    font-family: 'DM Sans', sans-serif; font-size: clamp(36px, 5vw, 62px);
+    font-weight: 700; line-height: 1.1; margin-bottom: 8px;
+  }
+  .name-accent { color: var(--accent); }
+  .hero-title {
+    font-family: 'Space Mono', monospace; font-size: 13px;
+    color: var(--muted); letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+  .hero-desc { color: #94a3b8; font-size: 15px; max-width: 480px; margin-bottom: 32px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 24px; border-radius: 8px; font-size: 14px;
+    font-weight: 500; text-decoration: none; transition: all 0.2s; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0a0e1a;
+    box-shadow: 0 0 24px rgba(0,212,255,0.25);
+  }
+  .btn-primary:hover { background: #33ddff; box-shadow: 0 0 36px rgba(0,212,255,0.4); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--text); background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  /* hero right – stat cards */
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .stat-num {
+    font-family: 'Space Mono', monospace; font-size: 32px; font-weight: 700;
+    color: var(--accent); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 90px 0; }
+  .section-label {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--accent); letter-spacing: 0.15em; margin-bottom: 12px;
+  }
+  .section-title { font-size: clamp(24px,3vw,36px); font-weight: 700; margin-bottom: 48px; }
+  .divider { width: 48px; height: 2px; background: var(--accent); margin-bottom: 48px; }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--surface); position: relative; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 16px; }
+  .skill-group {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .skill-group:hover { border-color: var(--accent2); }
+  .skill-group-title {
+    font-family: 'Space Mono', monospace; font-size: 11px;
+    color: var(--accent2); letter-spacing: 0.1em; margin-bottom: 12px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--tag-bg); border: 1px solid rgba(0,212,255,0.15);
+    border-radius: 4px; padding: 3px 10px; font-size: 12px; color: #94a3b8;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 14px; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .job {
+    padding-left: 48px; padding-bottom: 48px; position: relative;
+    animation: fadeUp 0.5s ease both;
+  }
+  .job::before {
+    content: ''; position: absolute; left: 9px; top: 8px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .job-header { margin-bottom: 12px; }
+  .job-title { font-size: 18px; font-weight: 700; color: var(--text); }
+  .job-company {
+    font-family: 'Space Mono', monospace; font-size: 13px;
+    color: var(--accent); margin: 2px 0;
+  }
+  .job-meta { font-size: 12px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  .job-body {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-top: 12px;
+  }
+  .job-summary { color: #94a3b8; font-size: 14px; margin-bottom: 14px; line-height: 1.7; }
+  .job-bullets { list-style: none; }
+  .job-bullets li {
+    font-size: 13px; color: #94a3b8; padding: 4px 0 4px 18px; position: relative;
+  }
+  .job-bullets li::before {
+    content:'▸'; position:absolute; left:0; color: var(--accent3); font-size: 12px;
+  }
+  .job-env { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .job-env-label { font-size: 11px; color: var(--muted); margin-bottom: 8px; font-family: 'Space Mono', monospace; }
+
+  /* ─── EDUCATION ─── */
+  #education { background: var(--surface); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .edu-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .edu-card:hover { border-color: var(--accent3); transform: translateY(-3px); }
+  .edu-degree { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .edu-school { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--accent3); }
+  .edu-year { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* ─── CONTACT ─── */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 16px; }
+  .contact-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .contact-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--tag-bg); border: 1px solid rgba(0,212,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-label { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+  .contact-value { font-size: 14px; color: var(--text); margin-top: 2px; word-break: break-all; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 30px 0; text-align: center;
+    font-family: 'Space Mono', monospace; font-size: 12px; color: var(--muted);
+    position: relative; z-index: 1;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <div class="nav-logo">// bharath_r</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Available for Opportunities</div>
+        <h1>Bharath Kumar<br><span class="name-accent">Reddy G</span></h1>
+        <div class="hero-title">// FULL STACK JAVA LEAD DEVELOPER</div>
+        <p class="hero-desc">
+          11+ years building enterprise-grade web applications across Insurance, Finance, and Telecom.
+          Specializing in Java/Spring Boot microservices, React/Angular frontends, and AWS cloud infrastructure.
+        </p>
+        <div class="hero-cta">
+          <a href="https://www.linkedin.com/in/bharath-g-928526199/" target="_blank" class="btn btn-primary">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="mailto:br.gurr1950@gmail.com" class="btn btn-outline">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email Me
+          </a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">11+</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Companies Served</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Cloud Platforms</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">LEAD</div>
+          <div class="stat-label">Current Role Level</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">// TECHNICAL PROFICIENCY</div>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">LANGUAGES</div>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span>
+          <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PL/SQL</span>
+          <span class="tag">C</span><span class="tag">C++</span><span class="tag">.NET</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">FRONTEND</div>
+        <div class="tags">
+          <span class="tag">React.js</span><span class="tag">Angular</span><span class="tag">Redux</span>
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">SCSS/SASS</span>
+          <span class="tag">Bootstrap</span><span class="tag">Node.js</span><span class="tag">jQuery</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">BACKEND / FRAMEWORKS</div>
+        <div class="tags">
+          <span class="tag">Spring Boot</span><span class="tag">Spring MVC</span><span class="tag">Spring Security</span>
+          <span class="tag">Spring Batch</span><span class="tag">Hibernate</span><span class="tag">JPA</span>
+          <span class="tag">Microservices</span><span class="tag">REST APIs</span><span class="tag">GraphQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">CLOUD & DEVOPS</div>
+        <div class="tags">
+          <span class="tag">AWS (EC2/S3/EKS)</span><span class="tag">Azure</span><span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">CI/CD</span>
+          <span class="tag">Jenkins</span><span class="tag">GitLab CI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">MESSAGING & STREAMING</div>
+        <div class="tags">
+          <span class="tag">Apache Kafka</span><span class="tag">Apache Flink</span><span class="tag">ActiveMQ</span>
+          <span class="tag">Apache Camel</span><span class="tag">JMS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">DATABASES</div>
+        <div class="tags">
+          <span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+          <span class="tag">MongoDB</span><span class="tag">Cassandra</span><span class="tag">Redis</span>
+          <span class="tag">DynamoDB</span><span class="tag">DB2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">// PROFESSIONAL EXPERIENCE</div>
+    <h2 class="section-title">Work History</h2>
+    <div class="timeline">
+
+      <!-- Corebridge -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Full Stack Java Lead Developer</div>
+          <div class="job-company">Corebridge Financial</div>
+          <div class="job-meta">
+            <span>📍 Dallas, TX (Remote)</span>
+            <span>📅 July 2025 – Present</span>
+          </div>
+        </div>
+        <div class="job-body">
+          <p class="job-summary">Working on large-scale insurance and retirement services platforms, modernizing legacy systems into cloud-ready, API-driven microservices supporting millions of policyholders.</p>
+          <ul class="job-bullets">
+            <li>Lead design & development of enterprise apps using Java (Spring Boot) + React/Angular</li>
+            <li>Architect microservices-based REST APIs for policy management, billing, claims & customer profiles</li>
+            <li>Implemented AWS infrastructure: EC2, S3, Lambda, API Gateway, RDS, DynamoDB, CloudWatch</li>
+            <li>Deployed containerized applications using Docker and Amazon ECS/EKS</li>
+            <li>Infrastructure-as-Code using Terraform; CI/CD via GitLab CI and Jenkins</li>
+            <li>Integrated OAuth2 and JWT-based security; IAM roles with least-privilege access</li>
+          </ul>
+          <div class="job-env">
+            <div class="job-env-label">TECH STACK</div>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">React</span>
+              <span class="tag">Angular</span><span class="tag">AWS</span><span class="tag">Docker</span>
+              <span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Microservices</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- T-Mobile -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Full Stack Java Lead Developer</div>
+          <div class="job-company">T-Mobile</div>
+          <div class="job-meta">
+            <span>📍 Bellevue, WA (Remote)</span>
+            <span>📅 Mar 2024 – Jul 2025</span>
+          </div>
+        </div>
+        <div class="job-body">
+          <p class="job-summary">Led development of MyMetro web and mobile applications following T-Mobile acquisition — handling payment processing, user management, and cross-platform mobile apps for Android and iOS.</p>
+          <ul class="job-bullets">
+            <li>Developed responsive UIs using React.js and Angular with Redux / NgRx state management</li>
+            <li>Built cross-browser compatible interfaces with HTML5, CSS3, SCSS, TypeScript</li>
+            <li>Utilized RxJS for reactive programming in Angular; integrated RESTful APIs</li>
+            <li>Spring Boot, Spring IOC, Spring Security, Spring Data JPA with Hibernate</li>
+            <li>Configured AWS EC2 instances, domain mapping via Route53</li>
+            <li>Profiling and performance tuning for Java 17 applications</li>
+          </ul>
+          <div class="job-env">
+            <div class="job-env-label">TECH STACK</div>
+            <div class="tags">
+              <span class="tag">React Native</span><span class="tag">Angular 14</span><span class="tag">Java 17</span>
+              <span class="tag">Spring Boot</span><span class="tag">AWS</span><span class="tag">Docker</span>
+              <span class="tag">Oracle</span><span class="tag">Jenkins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JPMC -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Full Stack Java Developer</div>
+          <div class="job-company">JP Morgan Chase (JPMC)</div>
+          <div class="job-meta">
+            <span>📍 Dallas, TX</span>
+            <span>📅 Nov 2021 – Mar 2024</span>
+          </div>
+        </div>
+        <div class="job-body">
+          <p class="job-summary">Worked on Trade Event platform persisting trade events for various asset classes (Cash Equity, MBS, Corporate Bonds, Treasuries, IR Swaps) with near real-time processing, batch processing, and service APIs.</p>
+          <ul class="job-bullets">
+            <li>Designed UI using HTML5, CSS3, TypeScript, Node.js, AJAX, Angular</li>
+            <li>Deployed and managed Kubernetes clusters for containerized applications</li>
+            <li>Used Apache Kafka as messaging system between APIs and microservices</li>
+            <li>OAuth 2.0 authentication for RESTful web services security</li>
+            <li>WSO2 API Manager for API lifecycle management and service orchestration</li>
+            <li>Configured Databricks clusters; data ingestion from AWS S3</li>
+            <li>Monitoring with Nagios, Zabbix, Prometheus, AWS CloudWatch & X-Ray</li>
+          </ul>
+          <div class="job-env">
+            <div class="job-env-label">TECH STACK</div>
+            <div class="tags">
+              <span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">Kafka</span>
+              <span class="tag">Kubernetes</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span>
+              <span class="tag">AWS</span><span class="tag">Spring Boot</span><span class="tag">WSO2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apple -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Full Stack Developer</div>
+          <div class="job-company">Apple</div>
+          <div class="job-meta">
+            <span>📍 Austin, TX</span>
+            <span>📅 Nov 2020 – Oct 2021</span>
+          </div>
+        </div>
+        <div class="job-body">
+          <ul class="job-bullets">
+            <li>Implementation of design wireframes using Angular 14 with Spring Boot backend</li>
+            <li>Migrated authentication from LDAP to Ping Access SSO</li>
+            <li>Refactored monolithic application to modular microservices using Spring Boot</li>
+            <li>Azure Data Lake Storage and Azure Synapse Analytics for big data solutions</li>
+            <li>CI/CD automation using Bamboo; JUnit test cases with Mockito framework</li>
+            <li>Oracle SQL and PL/SQL procedures for database operations</li>
+          </ul>
+          <div class="job-env">
+            <div class="job-env-label">TECH STACK</div>
+            <div class="tags">
+              <span class="tag">Angular 14</span><span class="tag">Spring Boot</span><span class="tag">Azure</span>
+              <span class="tag">Kubernetes</span><span class="tag">Oracle</span><span class="tag">Bamboo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Synchronoss -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Full Stack Developer</div>
+          <div class="job-company">Synchronoss Technologies Inc.</div>
+          <div class="job-meta">
+            <span>📍 Bridgewater, NJ</span>
+            <span>📅 May 2018 – Oct 2020</span>
+          </div>
+        </div>
+        <div class="job-body">
+          <ul class="job-bullets">
+            <li>Product development using Java/J2EE, Python, React JS, Node JS, REST & SOAP Web Services</li>
+            <li>Created Grafana dashboards using Kafka consumers and in-house storage API</li>
+            <li>Orchestrated CI/CD processes via Git triggers; Apache Camel + ActiveMQ integration</li>
+            <li>AWS S3 buckets for smart home device data; EC2, Route53, IAM, CloudFormation, CloudWatch</li>
+            <li>Apache Kafka for trade flow publishing; TFM for transaction forensic monitoring</li>
+          </ul>
+          <div class="job-env">
+            <div class="job-env-label">TECH STACK</div>
+            <div class="tags">
+              <span class="tag">React JS</span><span class="tag">Node.js</span><span class="tag">Java/J2EE</span>
+              <span class="tag">Kafka</span><span class="tag">Grafana</span><span class="tag">AWS</span>
+              <span class="tag">Python</span><span class="tag">Postgres</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wells Fargo -->
+      <div class="job">
+        <div class="job-header">
+          <div class="job-title">Java Developer</div>
+          <div class="job-company">Wells Fargo</div>
+          <div class="job-meta">
+            <span>📍 Charlotte, NC</span>
+            <span>📅 Jan 2016 – May 2018</span>
+          </div>
+        </div>
+        <div class="job-body">
+          <ul class="job-bullets">
+            <li>Java 1.8 Lambda expressions, Streams, Functional Interfaces for functional-style operations</li>
+            <li>Spring Boot microservices with Spring Cloud, Spring Security, Spring Integration</li>
+            <li>Apache Kafka integration for trade flow publishing</li>
+            <li>Apache Hive and Apache Pig for complex analytics on large-scale data sets</li>
+            <li>Data partitioning and sharding strategies for horizontal scaling</li>
+          </ul>
+          <div class="job-env">
+            <div class="job-env-label">TECH STACK</div>
+            <div class="tags">
+              <span class="tag">Java 8</span><span class="tag">Spring Boot</span><span class="tag">Kafka</span>
+              <span class="tag">Apache Hive</span><span class="tag">Spring Cloud</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">// EDUCATION</div>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Master of Science (MSITM)</div>
+        <div class="edu-school">Campbellsville University, KY</div>
+        <div class="edu-year">📅 2017</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">Bachelor's in Computer Science</div>
+        <div class="edu-school">JNTU Hyderabad, India</div>
+        <div class="edu-year">📅 2014</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">// GET IN TOUCH</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <a href="mailto:br.gurr1950@gmail.com" class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">EMAIL</div>
+          <div class="contact-value">br.gurr1950@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:4159640355" class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">PHONE</div>
+          <div class="contact-value">415-964-0355</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/bharath-g-928526199/" target="_blank" class="contact-card">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">LINKEDIN</div>
+          <div class="contact-value">bharath-g-928526199</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Bharath Kumar Reddy G &nbsp;·&nbsp; Built with HTML/CSS/JS &nbsp;·&nbsp; Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+</body>
+</html>
